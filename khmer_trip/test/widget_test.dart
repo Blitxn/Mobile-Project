@@ -11,11 +11,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:khmer_trip/main.dart';
 
 void main() {
-  testWidgets('App renders its welcome screen', (WidgetTester tester) async {
+  testWidgets('App renders the home screen', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.text('Khmer Trip'), findsOneWidget);
-    expect(find.text('Welcome to Khmer Trip!'), findsOneWidget);
+    expect(find.text('Explore by interest'), findsOneWidget);
+    expect(find.text('Popular destinations'), findsOneWidget);
   });
 }
