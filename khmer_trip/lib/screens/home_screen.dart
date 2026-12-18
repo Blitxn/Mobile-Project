@@ -81,20 +81,20 @@ class _HomeScreenState extends State<HomeScreen> {
             children: <Widget>[
               _HomeHeader(onAvatarTap: () => app.setCurrentTab(3)),
               const SizedBox(height: AppSpacing.lg),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.xl,
-                ),
-                child: AppSearchBar(
-                  controller: _searchController,
-                  onChanged: app.setSearchQuery,
-                  onTap: () => app.setCurrentTab(1),
-                  onSubmitted: (String value) {
-                    app.setSearchQuery(value);
-                    app.setCurrentTab(1);
-                  },
-                ),
-              ),
+              // Padding(
+              //   padding: const EdgeInsets.symmetric(
+              //     horizontal: AppSpacing.xl,
+              //   ),
+              //   child: AppSearchBar(
+              //     controller: _searchController,
+              //     onChanged: app.setSearchQuery,
+              //     onTap: () => app.setCurrentTab(1),
+              //     onSubmitted: (String value) {
+              //       app.setSearchQuery(value);
+              //       app.setCurrentTab(1);
+              //     },
+              //   ),
+              // ),
               const SizedBox(height: AppSpacing.lg),
               _FeaturedBanner(
                 destination: featured,
@@ -249,10 +249,10 @@ class _HomeHeader extends StatelessWidget {
               color: AppColors.primary,
               borderRadius: BorderRadius.circular(AppRadius.md),
             ),
-            child: const Icon(
-              Icons.account_balance_outlined,
-              color: Colors.white,
-              size: 22,
+            child: Image.asset(
+              'assets/8e7615d2-6128-4d00-8c15-3523ab8eb7d0.png',
+              width: 22,
+              height: 22,
             ),
           ),
           const SizedBox(width: AppSpacing.md),

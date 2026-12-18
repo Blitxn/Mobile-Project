@@ -10,6 +10,7 @@ class AppSearchBar extends StatelessWidget {
     this.onChanged,
     this.onSubmitted,
     this.onTap,
+    this.onClear,
     this.suffix,
     this.autofocus = false,
     this.prefixIcon = Icons.search,
@@ -20,6 +21,7 @@ class AppSearchBar extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final VoidCallback? onTap;
+  final VoidCallback? onClear;
   final Widget? suffix;
   final bool autofocus;
   final IconData prefixIcon;
@@ -62,7 +64,22 @@ class AppSearchBar extends StatelessWidget {
               onTap: onTap,
             ),
           ),
-          if (suffix != null)
+          if (onClear != null && controller != null)
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: controller!,
+              builder:
+                  (BuildContext context, TextEditingValue value, Widget? child) {
+                if (value.text.isEmpty) return const SizedBox.shrink();
+                return IconButton(
+                  onPressed: onClear,
+                  icon: const Icon(Icons.close_rounded),
+                  color: AppColors.primary,
+                  tooltip: 'Clear search',
+                  visualDensity: VisualDensity.compact,
+                );
+              },
+            )
+          else if (suffix != null)
             Padding(
               padding: const EdgeInsets.only(right: AppSpacing.sm),
               child: suffix,

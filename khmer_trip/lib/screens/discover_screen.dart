@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../data/destination_media.dart';
@@ -37,6 +39,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
   late final TextEditingController _searchController;
   late final TextEditingController _locationController;
+  Timer? _searchDebounce;
+  Timer? _locationDebounce;
   String _selectedCategory = 'All';
   String _sortOption = _sortOptions.first;
   double _maxDailyCost = 60;
@@ -51,6 +55,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
+    _locationDebounce?.cancel();
     _searchController.dispose();
     _locationController.dispose();
     super.dispose();
@@ -99,9 +105,16 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   children: <Widget>[
                     AppSearchBar(
                       controller: _searchController,
-                      onChanged: (String value) {
+                      onChanged: (String value) =>
+                          _scheduleSearch(app, value),
+                      onSubmitted: (String value) {
+                        _searchDebounce?.cancel();
                         app.setSearchQuery(value);
-                        setState(() {});
+                      },
+                      onClear: () {
+                        _searchDebounce?.cancel();
+                        _searchController.clear();
+                        app.setSearchQuery('');
                       },
                     ),
                     const SizedBox(height: AppSpacing.sm),
@@ -109,9 +122,16 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       controller: _locationController,
                       prefixIcon: Icons.place_outlined,
                       hint: 'Location — try Siem Reap or Kampot',
-                      onChanged: (String value) {
+                      onChanged: (String value) =>
+                          _scheduleLocation(app, value),
+                      onSubmitted: (String value) {
+                        _locationDebounce?.cancel();
                         app.setLocationQuery(value);
-                        setState(() {});
+                      },
+                      onClear: () {
+                        _locationDebounce?.cancel();
+                        _locationController.clear();
+                        app.setLocationQuery('');
                       },
                     ),
                   ],
@@ -342,12 +362,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           .toList();
     }
 
-    final String location = app.locationQuery.trim().toLowerCase();
-    if (location.isNotEmpty) {
+    if (app.locationQuery.trim().isNotEmpty) {
       results = results
           .where(
             (Destination destination) =>
-                destination.location.toLowerCase().contains(location),
+                app.destinationService.matchesLocation(
+                  destination,
+                  app.locationQuery,
+                ),
           )
           .toList();
     }
@@ -372,6 +394,20 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     }
 
     return results;
+  }
+
+  void _scheduleSearch(TripAppState app, String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
+      app.setSearchQuery(value);
+    });
+  }
+
+  void _scheduleLocation(TripAppState app, String value) {
+    _locationDebounce?.cancel();
+    _locationDebounce = Timer(const Duration(milliseconds: 300), () {
+      app.setLocationQuery(value);
+    });
   }
 
   void _openFilterSheet(BuildContext context) {
