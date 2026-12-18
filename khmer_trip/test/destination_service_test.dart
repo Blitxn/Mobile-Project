@@ -103,6 +103,34 @@ void main() {
       expect(service.matchesLocation(destination, 'Kampot'), isTrue);
     });
 
+    test('location typo does not match unrelated Kampong locations', () {
+      final List<Destination> kampongDestinations = service
+          .getAllDestinations()
+          .where(
+            (Destination destination) =>
+                destination.location.startsWith('Kampong'),
+          )
+          .toList();
+
+      expect(kampongDestinations, isNotEmpty);
+      for (final Destination destination in kampongDestinations) {
+        expect(service.matchesLocation(destination, 'kamport'), isFalse);
+      }
+    });
+
+    test('Kampot typo returns only Kampot destinations', () {
+      final List<Destination> result =
+          service.searchDestinations('kamport');
+
+      expect(result, isNotEmpty);
+      expect(
+        result.every(
+          (Destination destination) => destination.location == 'Kampot',
+        ),
+        isTrue,
+      );
+    });
+
     test('empty search returns all destinations', () {
       expect(
         service.searchDestinations(''),

@@ -82,10 +82,7 @@ class DestinationService {
     }
     if (queryToken.length < 3 || fieldToken.length < 3) return false;
 
-    final int maxDistance = queryToken.length >= 7 || fieldToken.length >= 7
-        ? 2
-        : 1;
-    return _distance(queryToken, fieldToken) <= maxDistance;
+    return _distance(queryToken, fieldToken) <= 1;
   }
 
   int _distance(String left, String right) {
