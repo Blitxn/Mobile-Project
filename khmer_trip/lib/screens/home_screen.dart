@@ -52,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final Size size = MediaQuery.sizeOf(context);
     final List<Destination> all = app.destinationService.getAllDestinations();
     final Destination featured =
-        app.destinationService.getDestinationById('19') ?? all.first;
+        app.destinationService.getDestinationById('7') ?? all.first;
     final double heroHeight =
         (size.height * 0.24).clamp(158.0, 196.0).toDouble();
     final double cardWidth =
@@ -311,12 +311,14 @@ class _FeaturedBanner extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.lg),
           child: SizedBox(
+            width: double.infinity,
             height: height,
             child: Stack(
               fit: StackFit.expand,
               children: <Widget>[
                 DestinationImage(
                   imagePath: DestinationMedia.imageFor(destination),
+                  fit: BoxFit.cover,
                   borderRadius: BorderRadius.zero,
                   semanticLabel: destination.name,
                 ),

@@ -3,22 +3,42 @@ import 'package:flutter/material.dart';
 import '../models/destination.dart';
 
 class DestinationMedia {
-  static const String angkorWat =
-      'https://upload.wikimedia.org/wikipedia/commons/4/41/Angkor_Wat.jpg';
-  static const String bayon =
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG/3840px-Bayon%2C_Angkor_Thom%2C_Camboya%2C_2013-08-17%2C_DD_37.JPG';
-  static const String taProhm =
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Ta_Prohm_%28III%29.jpg/3840px-Ta_Prohm_%28III%29.jpg';
-  static const String banteaySrei =
-      'https://upload.wikimedia.org/wikipedia/commons/3/3c/Banteay_Srei_full2.jpg';
-  static const String bokor =
-      'https://upload.wikimedia.org/wikipedia/commons/d/df/Scenic_View_from_Bokor_Hill_Station_-_Near_Kampot_-_Cambodia_-_04_%2848528869996%29.jpg';
-  static const String kohRong =
-      'https://upload.wikimedia.org/wikipedia/commons/2/23/Sok_San_Bungalows_koh_Rong_island_Cambodia.jpg';
-  static const String kampot =
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/2016_Kampot%2C_Budynek_ze_sklepami.jpg/3840px-2016_Kampot%2C_Budynek_ze_sklepami.jpg';
-  static const String phnomPenh =
-      'https://upload.wikimedia.org/wikipedia/commons/8/84/Phnom_Penh_skyline_from_TK_district_Dec_2024.jpg';
+  static const String angkorWat = 'Assets/Angkor_Wat.png';
+  static const String bayon = 'Assets/Bayon_Temple.png';
+  static const String taProhm = 'Assets/Ta_Promh_Temple.png';
+  static const String banteaySrei = 'Assets/Banteay_Srei.png';
+  static const String bokor = 'Assets/Cambodia_Mountain_Fog_View.png';
+  static const String kohRong = 'Assets/Koh_Rong_Beach.png';
+  static const String kampot = 'Assets/Cambodia_Highland_View.png';
+  static const String phnomPenh = 'Assets/Cambodia_Countryside_Hiking.png';
+  static const String kirirom = 'Assets/Cambodia_Countryside_Hiking.png';
+  static const String phnomKulen = 'Assets/Phnom_Kulen_Waterfall.png';
+  static const String phnomAural = 'Assets/Phnom_Aural_Mountain.png';
+  static const String phnomSamkos =
+      'Assets/Cambodia_Mountain_Fog_View.png';
+  static const String senMonorom = 'Assets/Cambodia_Highland_View.png';
+  static const String otres = 'Assets/Cambodia_Tropical_Beach.png';
+  static const String ochheuteal = 'Assets/Cambodian_Tropical_Beach.png';
+  static const String sokha = 'Assets/Sokha_Beach.png';
+  static const String independence =
+      'Assets/Sihanoukville_Beach.png';
+  static const String kep = 'Assets/Kep_Beach.png';
+  static const String kohKong = 'Assets/Koh_Kong_White_Beach.png';
+  static const String kohRongSamloem =
+      'Assets/Koh_Rong_Sanloem_Beach.png';
+  static const String kohTaKiev = 'Assets/Cambodia_Island_Beach.png';
+  static const String kohThmei = 'Assets/Koh_Thmei_Island.png';
+  static const String kohTonsay = 'Assets/Cambodia_Paradise_Beach.png';
+  static const String kohSdach = 'Assets/Koh_Sdach_Beach.png';
+  static const String preahVihear =
+      'Assets/Preah_Vihear_Temple_View.png';
+  static const String samborPreiKuk = 'Assets/Sambor_Preikuk.png';
+  static const String virachey = 'Assets/Cambodia_Forest_Resort.png';
+  static const String phnomPrich = 'Assets/Cambodia_Forest_Resort.png';
+  static const String keoSeima = 'Assets/Cambodia_Forest_Resort.png';
+  static const String preyLang = 'Assets/Prey_Lang_Forest.png';
+  static const String botumSakor = 'Assets/Cambodia_Coastal_Beach.png';
+  static const String tatai = 'Assets/Cambodia_Waterfall.png';
 
   static const List<String> gallery = <String>[
     angkorWat,
@@ -29,6 +49,30 @@ class DestinationMedia {
     kohRong,
     kampot,
     phnomPenh,
+    kirirom,
+    phnomKulen,
+    phnomAural,
+    phnomSamkos,
+    senMonorom,
+    otres,
+    ochheuteal,
+    sokha,
+    independence,
+    kep,
+    kohKong,
+    kohRongSamloem,
+    kohTaKiev,
+    kohThmei,
+    kohTonsay,
+    kohSdach,
+    preahVihear,
+    samborPreiKuk,
+    virachey,
+    phnomPrich,
+    keoSeima,
+    preyLang,
+    botumSakor,
+    tatai,
   ];
 
   static String imageFor(Destination destination) {
@@ -37,26 +81,45 @@ class DestinationMedia {
     }
 
     final String name = destination.name.toLowerCase();
-    final String location = destination.location.toLowerCase();
 
+    if (name.contains('bokor')) return bokor;
+    if (name.contains('kirirom')) return kirirom;
+    if (name.contains('phnom kulen')) return phnomKulen;
+    if (name.contains('phnom aural')) return phnomAural;
+    if (name.contains('phnom samkos')) return phnomSamkos;
+    if (name.contains('sen monorom')) return senMonorom;
+    if (name.contains('otres')) return otres;
+    if (name.contains('ochheuteal')) return ochheuteal;
+    if (name.contains('sokha')) return sokha;
+    if (name.contains('independence')) return independence;
+    if (name.contains('kep beach')) return kep;
+    if (name.contains('koh kong')) return kohKong;
+    if (name.contains('koh rong samloem')) return kohRongSamloem;
+    if (name.contains('koh rong')) return kohRong;
+    if (name.contains('koh ta kiev')) return kohTaKiev;
+    if (name.contains('koh thmei')) return kohThmei;
+    if (name.contains('koh tonsay')) return kohTonsay;
+    if (name.contains('koh sdach')) return kohSdach;
     if (name.contains('angkor')) return angkorWat;
     if (name.contains('bayon')) return bayon;
     if (name.contains('ta prohm')) return taProhm;
     if (name.contains('banteay srei')) return banteaySrei;
-    if (name.contains('bokor')) return bokor;
-    if (name.contains('koh rong')) return kohRong;
-    if (name.contains('phnom penh') || location.contains('phnom penh')) {
-      return phnomPenh;
-    }
-    if (location.contains('kampot')) return kampot;
+    if (name.contains('preah vihear')) return preahVihear;
+    if (name.contains('sambor prei kuk')) return samborPreiKuk;
+    if (name.contains('virachey')) return virachey;
+    if (name.contains('phnom prich')) return phnomPrich;
+    if (name.contains('keo seima')) return keoSeima;
+    if (name.contains('prey lang')) return preyLang;
+    if (name.contains('botum sakor')) return botumSakor;
+    if (name.contains('tatai')) return tatai;
     if (destination.categories.contains('Islands') ||
         destination.categories.contains('Beaches')) {
       return kohRong;
     }
     if (destination.categories.contains('Temples')) return angkorWat;
     if (destination.categories.contains('Mountains')) return bokor;
-    if (destination.categories.contains('Forests')) return taProhm;
-    return phnomPenh;
+    if (destination.categories.contains('Forests')) return preyLang;
+    return angkorWat;
   }
 
   static double ratingFor(Destination destination) {
