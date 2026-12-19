@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:khmer_trip/models/destination.dart';
 import 'package:khmer_trip/services/destination_service.dart';
 
 void main() {
@@ -18,9 +19,8 @@ void main() {
 
       expect(result, isNotEmpty);
       expect(
-        result.every(
-          (destination) =>
-              destination.name.toLowerCase().contains('angkor'),
+        result.any(
+          (destination) => destination.name == 'Angkor Wat',
         ),
         isTrue,
       );

@@ -269,14 +269,6 @@ class _PlanTripScreenState extends State<PlanTripScreen> {
                       icon: const Icon(Icons.ios_share_outlined, size: 18),
                       label: const Text('Export'),
                     ),
-                    const SizedBox(height: AppSpacing.sm),
-                    FilledButton.icon(
-                      onPressed: app.selectedDestinations.isEmpty
-                          ? null
-                          : () => _saveAndOptimize(context, app),
-                      icon: const Icon(Icons.auto_awesome_outlined, size: 18),
-                      label: const Text('Save & Optimize Trip'),
-                    ),
                   ],
                 ),
               ),
@@ -302,16 +294,6 @@ class _PlanTripScreenState extends State<PlanTripScreen> {
     );
   }
 
-  void _saveAndOptimize(BuildContext context, TripAppState app) {
-    app.optimizeSelectedDestinations();
-    app.saveTripPlan();
-    app.setCurrentTab(2);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Trip optimized by cost and saved to your itineraries'),
-      ),
-    );
-  }
 }
 
 class _FieldLabel extends StatelessWidget {
