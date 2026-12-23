@@ -103,16 +103,16 @@ class DestinationDetailScreen extends StatelessWidget {
             bottom: 0,
             child: _ActionBar(
               destination: destination,
-              isSelected: app.isSelected(destination.id),
+              isFavorite: app.isFavorite(destination.id),
               onSave: () {
-                final bool wasSelected = app.isSelected(destination.id);
-                app.toggleDestination(destination);
+                final bool wasFavorite = app.isFavorite(destination.id);
+                app.toggleFavorite(destination);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
-                      wasSelected
-                          ? '${destination.name} removed from your itinerary'
-                          : '${destination.name} added to your itinerary',
+                      wasFavorite
+                          ? '${destination.name} removed from your favourites'
+                          : '${destination.name} added to your favourites',
                     ),
                     duration: const Duration(seconds: 2),
                   ),
@@ -457,13 +457,13 @@ class _MetricCard extends StatelessWidget {
 class _ActionBar extends StatelessWidget {
   const _ActionBar({
     required this.destination,
-    required this.isSelected,
+    required this.isFavorite,
     required this.onSave,
     required this.onBook,
   });
 
   final Destination destination;
-  final bool isSelected;
+  final bool isFavorite;
   final VoidCallback onSave;
   final VoidCallback onBook;
 
@@ -493,10 +493,12 @@ class _ActionBar extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: onSave,
               icon: Icon(
-                isSelected ? Icons.check : Icons.bookmark_border,
+                isFavorite ? Icons.favorite : Icons.favorite_border,
                 size: 17,
               ),
-              label: Text(isSelected ? 'In itinerary' : 'Save to Itinerary'),
+              label: Text(
+                isFavorite ? 'Saved to Favourite' : 'Save to Favourite',
+              ),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
